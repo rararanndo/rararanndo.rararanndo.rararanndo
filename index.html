@@ -18,7 +18,35 @@
             --accent: #d94f4f;
             --accent-dark: #b83c3c;
             --marker: #ffe9a8;
-            --shadow-hard: 4px 4px 0 rgba(51, 48, 43, 0.85);
+            --badge-text: #5c4d12;
+            --input-bg: #fff;
+            --placeholder: #a89e8c;
+            --line-soft: #c9c0ae;
+            --dot-color: rgba(51, 48, 43, 0.06);
+            --shadow-color: rgba(51, 48, 43, 0.85);
+            --accent-shadow: rgba(217, 79, 79, 0.85);
+            --overlay: rgba(51, 48, 43, 0.6);
+            --shadow-hard: 4px 4px 0 var(--shadow-color);
+        }
+
+        html[data-theme="dark"] {
+            /* 黒板っぽいダークモード。枠はチョーク風のクリーム色 */
+            --bg-main: #211d30;
+            --card-bg: #2a2540;
+            --text-main: #f3efe6;
+            --text-sub: #a99fc4;
+            --border-color: #efe9dc;
+            --accent: #ff6b6b;
+            --accent-dark: #ff9b9b;
+            --marker: rgba(255, 209, 92, 0.35);
+            --badge-text: #ffd15c;
+            --input-bg: #1b1826;
+            --placeholder: #7b719c;
+            --line-soft: #4a4460;
+            --dot-color: rgba(243, 239, 230, 0.07);
+            --shadow-color: rgba(0, 0, 0, 0.55);
+            --accent-shadow: rgba(255, 107, 107, 0.6);
+            --overlay: rgba(0, 0, 0, 0.7);
         }
 
         * {
@@ -30,7 +58,7 @@
         body {
             font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif;
             background-color: var(--bg-main);
-            background-image: radial-gradient(rgba(51, 48, 43, 0.06) 1px, transparent 1px);
+            background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
             background-size: 22px 22px;
             color: var(--text-main);
             line-height: 1.6;
@@ -75,6 +103,27 @@
         }
         .nav-links a:hover {
             color: var(--accent);
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            background-color: var(--card-bg);
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 var(--shadow-color);
+            transition: all 0.15s ease;
+        }
+        .theme-toggle:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 3px 3px 0 var(--shadow-color);
         }
 
         .container {
@@ -127,7 +176,7 @@
             display: block;
             position: relative;
             z-index: 2;
-            box-shadow: 3px 3px 0 rgba(51, 48, 43, 0.85);
+            box-shadow: 3px 3px 0 var(--shadow-color);
             border: 4px solid var(--card-bg);
             outline: 3px solid var(--accent);
             transition: transform 0.3s ease;
@@ -175,15 +224,15 @@
             color: var(--text-main);
             background-color: var(--card-bg);
             transition: all 0.15s ease;
-            box-shadow: 3px 3px 0 rgba(51, 48, 43, 0.85);
+            box-shadow: 3px 3px 0 var(--shadow-color);
         }
         .sns-btn:hover {
             transform: translate(-2px, -2px);
-            box-shadow: 5px 5px 0 rgba(51, 48, 43, 0.85);
+            box-shadow: 5px 5px 0 var(--shadow-color);
         }
         .sns-btn:active {
             transform: translate(1px, 1px);
-            box-shadow: 2px 2px 0 rgba(51, 48, 43, 0.85);
+            box-shadow: 2px 2px 0 var(--shadow-color);
         }
         .sns-btn svg {
             width: 20px;
@@ -197,6 +246,13 @@
         }
         .btn-yt:hover {
             background-color: var(--accent-dark);
+        }
+        .btn-bsky {
+            background-color: #1185fe;
+            color: #fff;
+        }
+        .btn-bsky:hover {
+            background-color: #0b6fd8;
         }
 
         /* 検索・絞り込み・並び替えツールバー */
@@ -221,10 +277,10 @@
             color: var(--text-main);
             outline: none;
             transition: border-color 0.2s ease;
-            background-color: #fff;
+            background-color: var(--input-bg);
         }
         .search-input::placeholder {
-            color: #a89e8c;
+            color: var(--placeholder);
         }
         .search-input:focus {
             border-color: var(--accent);
@@ -247,7 +303,7 @@
             padding: 8px 18px;
             border-radius: 999px;
             border: 2px solid var(--border-color);
-            background-color: #fff;
+            background-color: var(--input-bg);
             color: var(--text-main);
             font-family: inherit;
             font-weight: 800;
@@ -266,7 +322,7 @@
             padding: 9px 16px;
             border-radius: 10px;
             border: 2px solid var(--border-color);
-            background-color: #fff;
+            background-color: var(--input-bg);
             color: var(--text-main);
             font-family: inherit;
             font-weight: 800;
@@ -331,7 +387,7 @@
         .video-card:hover,
         .video-card:focus-visible {
             transform: translate(-3px, -3px);
-            box-shadow: 7px 7px 0 rgba(217, 79, 79, 0.85);
+            box-shadow: 7px 7px 0 var(--accent-shadow);
             border-color: var(--accent);
             outline: none;
         }
@@ -380,7 +436,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 2px 2px 0 rgba(51, 48, 43, 0.6);
+            box-shadow: 2px 2px 0 var(--shadow-color);
             transition: background-color 0.2s ease, transform 0.2s ease;
         }
         .play-icon::after {
@@ -408,7 +464,7 @@
             align-self: flex-start;
             font-size: 0.75rem;
             font-weight: 800;
-            color: #5c4d12;
+            color: var(--badge-text);
             background-color: var(--marker);
             padding: 3px 12px;
             border-radius: 8px;
@@ -437,7 +493,7 @@
             font-size: 0.82rem;
             font-weight: 800;
             color: var(--text-sub);
-            border-top: 1px dashed #c9c0ae;
+            border-top: 1px dashed var(--line-soft);
             padding-top: 10px;
         }
         .card-meta .views {
@@ -454,7 +510,7 @@
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background-color: rgba(51, 48, 43, 0.6);
+            background-color: var(--overlay);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -468,7 +524,7 @@
             background: var(--card-bg);
             border: 2px solid var(--border-color);
             border-radius: 16px;
-            box-shadow: 8px 8px 0 rgba(51, 48, 43, 0.5);
+            box-shadow: 8px 8px 0 var(--shadow-color);
             width: min(920px, 100%);
             max-height: 92vh;
             overflow-y: auto;
@@ -554,15 +610,27 @@
             }
         }
     </style>
+    <script>
+        // 描画前にテーマを適用して、一瞬違う色が出るのを防ぐ
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        })();
+    </script>
 </head>
 <body>
 
     <nav class="navbar">
         <a href="#" class="nav-logo">ララランド</a>
-        <ul class="nav-links">
-            <li><a href="#videos">動画一覧</a></li>
-            <li><a href="#about">プロフィール</a></li>
-        </ul>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="#videos">動画一覧</a></li>
+                <li><a href="#about">プロフィール</a></li>
+            </ul>
+            <button id="themeToggle" class="theme-toggle" aria-label="ダークモードに切り替え">🌙</button>
+        </div>
     </nav>
 
     <div class="container">
@@ -588,9 +656,14 @@
                         ニコニコ動画
                     </a>
 
-                    <a href="https://x.com/G1ubvsIcps69070" target="_blank" rel="noopener noreferrer" class="sns-btn btn-x">
+                    <a href="https://x.com/rararanndo_8" target="_blank" rel="noopener noreferrer" class="sns-btn btn-x">
                         <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                         X (Twitter)
+                    </a>
+
+                    <a href="https://bsky.app/profile/rararanndo.bsky.social" target="_blank" rel="noopener noreferrer" class="sns-btn btn-bsky">
+                        <svg viewBox="0 0 24 24"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg>
+                        Bluesky
                     </a>
                 </div>
             </div>
@@ -842,6 +915,20 @@
             renderCategoryChips();
             renderVideos();
             refreshStatsFromAPI();
+
+            const themeToggle = document.getElementById('themeToggle');
+            function updateThemeButton() {
+                const dark = document.documentElement.dataset.theme === 'dark';
+                themeToggle.textContent = dark ? '☀️' : '🌙';
+                themeToggle.setAttribute('aria-label', dark ? 'ライトモードに切り替え' : 'ダークモードに切り替え');
+            }
+            updateThemeButton();
+            themeToggle.addEventListener('click', () => {
+                const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                document.documentElement.dataset.theme = next;
+                try { localStorage.setItem('theme', next); } catch (e) {}
+                updateThemeButton();
+            });
 
             document.getElementById('categoryChips').addEventListener('click', e => {
                 const chip = e.target.closest('.chip');
